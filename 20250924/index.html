@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>我的简历</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", sans-serif;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    .loader-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #f0f8ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+
+    .loader {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #ff69b4;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    body {
+      background-color: #f0f8ff;
+      touch-action: manipulation;
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 0;
+      margin: 0;
+    }
+
+    .header .info-container {
+      width: 100%;
+    }
+
+    .header .info-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+
+    .tag {
+      background-color: #ff69b4;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    .section {
+      margin: 20px;
+      background-color: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .section-title {
+      background-color: #87ceeb;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .section-content {
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .cert-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .cert-item {
+      background-color: #f5f5f5;
+      padding: 8px;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+
+    .certificate-list {
+      padding-left: 30px; 
+      list-style-type: disc; 
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); 
+      gap: 10px 10px; 
+      margin: 0 auto;
+      max-width: 500px; 
+    }
+
+    .certificate-list li {
+      padding-left: 5px;
+      line-height: 1.3;
+    }
+
+    .img-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 100%;
+      overflow: hidden;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .img-container img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+      pointer-events: none;
+    }
+
+    .img-container:hover {
+      transform: scale(1.05);
+    }
+
+    .img-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 767px) {
+      .img-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .img-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .certificate-list {
+        gap: 8px 10px;
+        padding-left: 25px;
+      }
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-around;
+      padding: 15px;
+      background-color: #ff69b4;
+      border-radius: 20px 20px 0 0;
+      margin-top: 20px;
+    }
+
+    .footer-btn {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      position: relative;
+      max-width: 90%;
+      max-height: 90%;
+    }
+
+    .modal-image {
+      max-width: 100%;
+      max-height: 80vh;
+      display: block;
+      border: 4px solid white;
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      color: white;
+      font-size: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      background: none;
+      border: none;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn:hover {
+      color: #ff69b4;
+    }
+
+    .copy-toast {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1001;
+    }
+
+    .copy-toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="loader-container" id="loaderContainer">
+    <div class="loader"></div>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <div class="info-container">
+        <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/header.6m48au6n21.webp" alt="img" id="headerImage">
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">个人简介</h2>
+      <div class="section-content">
+        <p>
+感谢您抽空查阅我的简历，有关和宝宝合影照片均经雇主同意才发出，仅作为简历用，不做其他用途！<br><br>
+<b>姓名：</b>唐燕<br>
+<b>年龄：</b>43岁<br>
+<b>身高：</b>150cm<br>
+<b>体重：</b>130斤<br>
+<b>家庭：</b>3口人<br>
+<b>婚姻状况：</b>已婚<br>
+<b>身体状况：</b>良好<br>
+<b>学历：</b>高中，目前在学外语，计划进修<br>
+<b>籍贯：</b>四川泸州<br>
+<b>工作经验：</b>新生儿28个，满月3个（国际母婴会所）<br>
+<b>服务年限：</b>从事母婴护理工作5年，护理过30多个宝宝。凭着专业的技能和优质的服务，获得了客户的一致好评！<br>
+<b>护理内容：</b>主要是护理产妇和新生儿<br>
+<b>持有证件：</b>金牌月嫂证、精英母婴护理证、高级催乳师、双胞胎早产儿证、收纳整理证<br><br>
+<b>技能与特长：</b><br><br>
+
+<b>一、打造“纯母乳”喂养</b><br>
+ · 打造理想的“纯母乳”喂养：经过系统学习培训，结合丰富的时间经验，掌握各种常见产后哺乳问题与应对手段。从业期间，为大量客户打造“纯母乳”喂养。<br>
+ · 母乳喂养优势：增强婴儿抵抗力、免疫力、减少过敏；营养均衡、安全卫生、易于消化。利于母亲产后恢复，减少卵巢癌、乳腺癌几率。喂养方便成本低廉。<br>
+
+<b>二、配方奶喂养照护经验</b><br>
+ · 熟练掌握不同阶段配方奶的冲调标准（水温控制、比例调配），能根据宝宝月龄和体重推荐合适奶量，避免过浓/过稀导致的消化问题。<br>
+ · 擅长观察宝宝喝奶后的反应（如吐奶、腹胀、过敏等），及时调整喂养方式，配合拍嗝、竖抱等手法减少不适。<br>
+ · 规范消毒奶瓶、奶嘴等器具，严格把控喂养卫生，降低宝宝感染风险。<br><br>
+
+<b>三、混合喂养（母乳+配方奶）协调能力</b><br>
+ · 能根据妈妈母乳分泌情况（如奶量不足、涨奶等），制定合理混合喂养计划，平衡母乳亲喂与瓶喂配方奶的次数，避免宝宝乳头混淆。<br>
+ · 掌握“补授法”“代授法”等混合喂养技巧，既保证宝宝营养摄入，又能帮助妈妈维持母乳分泌。<br>
+ · 关注妈妈情绪与身体状态，同步提供追奶建议（如哺乳姿势调整、饮食指导），灵活调整喂养方案以适应母婴双方需求。<br><br>
+
+<b>四、婴儿睡眠管理</b><br>
+ · 提供科学的婴儿睡眠管理服务：学习了业内领先的“婴儿睡眠管理”课程，了解婴儿睡眠周期与生长发育规律。具备科学规划和培养婴儿睡眠习惯的能力，结合家庭实际需求，为小宝宝打造良好作息习惯。<br>
+ · 科学且规律的睡眠习惯：促进婴儿生长发育；促进蛋白质合成，利于智力发育；辅助提高婴儿抵抗力。<br><br>
+
+<b>五、产后护理与恢复</b><br>
+ · 产后护理：在恶露处理、伤口护理、乳房护理等方面有丰富的实践经验，帮助产妇合理应对产后身体机能恢复。<br>
+ · 饮食营养：掌握人体所需营养与膳食搭配。结合产后孕妇与婴儿营养需求，合理搭配“七大营养素”科学饮食。有丰富的月子餐菜品储备，适应各家庭差异化的饮食需求。<br>
+ · 心理疏导：重点关注产妇产后心理状态，在必要时，能有效帮助产妇进行心理疏导，减轻产妇焦虑、疲惫、烦躁等情绪问题，帮助产出恢复自信。<br><br>
+
+<b>六、婴儿常见问题处理</b><br>
+ · 日常护理：在熟练的日常护理基础上，结合对婴儿皮肤状态、排便量、体重变化等多方面因素，灵活调整护理手段，实现个性化婴儿护理服务。<br>
+ · 常见问题应对：针对婴儿常见问题有丰富的处理经验，包括：新生儿黄疸、母乳性黄疸、肚脐脱落与护理、严重吐奶与呛奶的处理等。<br>
+ · 生长发育问题：了解新生儿身体发育规律，有针对性的采取必要手段缓解发育过程中的常见问题，包括：小儿肠胀气、追听追视训练、体力训练等。<br><br>
+
+<b>七、月子餐与美食家常菜</b><br>
+ · 能快速捕捉客户家庭饮食偏好（如口味轻重、食材禁忌），灵活调整菜式，无论是家常小炒还是特色菜肴都广受客户好评，家人常说“比餐厅还合胃口”。<br>
+ · 注重食材新鲜度与搭配合理性，做的月子餐帮助产妇顺利恢复，日常餐让全家吃得满意又健康，客户多次表示“多亏有你，家里餐桌变得特别温馨”。<br><br>
+
+<b>个人感悟：</b><br>
+从事母婴护理5年多的时间，让我积累了一定的经验，结合不断的学习提升，让我无论是在护理宝妈还是小宝贝的方面，都形成了一套科学有效的方法论。<br>
+感谢每位合作的家庭对我的信任，也希望继续用自己的技能与特长服务更多有需要的家庭❤️。
+
+        </p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">持有证书</h2>
+      <div class="section-content">
+        <ul class="certificate-list">
+          <li>金牌月嫂</li>
+          <li>高级催乳师</li>
+          <li>双胞胎早产儿护理</li>
+          <li>收纳整理师</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">证书照片</h2>
+      <div class="section-content">
+        <div class="img-grid">
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/zs1.7lkbmuo2cj.webp" alt="证书照片1" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/zs2.7w75g03aie.webp" alt="证书照片2" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/zs3.6wr22u0jco.webp" alt="证书照片3" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/zs4.73u9y9mosq.webp" alt="证书照片4" class="modal-trigger">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">我与宝宝的快乐时光</h2>
+      <div class="section-content">
+        <div class="img-grid">
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/sg1.6t7g547gl2.webp" alt="与宝宝合影1" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/sg2.1sfddk0m2k.webp" alt="与宝宝合影2" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/sg3.92qgols72w.webp" alt="与宝宝合影3" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/sg4.5fkx12wel6.webp" alt="与宝宝合影4" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/sg5.96a2mbl9sr.webp" alt="与宝宝合影5" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/sg6.1vyzb9tot9.webp" alt="与宝宝合影6" class="modal-trigger">
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="section">
+      <h2 class="section-title">我的营养餐食展示</h2>
+      <div class="section-content">
+        <div class="img-grid">
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs1.5q7qu8bmdx.webp" alt="营养餐食1" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs2.32iajvil2j.webp" alt="营养餐食2" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs3.5mo4wiijoy.webp" alt="营养餐食3" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs4.1lc5i4egcq.webp" alt="营养餐食4" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs5.8z6uqvz42r.webp" alt="营养餐食5" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs6.2h8mxko4tl.webp" alt="营养餐食6" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs7.54y37xh660.webp" alt="营养餐食7" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs8.2h8mxko4ul.webp" alt="营养餐食8" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs9.5fkx12wecj.webp" alt="营养餐食9" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs10.3uv61lz6y8.webp" alt="营养餐食10" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs11.3uv61lz6z5.webp" alt="营养餐食11" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs12.26lt4f8wt7.webp" alt="营养餐食12" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs13.8ok0xqjw2s.webp" alt="营养餐食13" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs14.54y37xh6dj.webp" alt="营养餐食14" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs15.7lkbmuo2a1.webp" alt="营养餐食15" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs16.sza0dxuvf.webp" alt="营养餐食16" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs17.41ydx1lcik.webp" alt="营养餐食17" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs18.4ub9es1y8u.webp" alt="营养餐食18" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs19.7w75g03ag0.webp" alt="营养餐食19" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs20.3k8c8gjyxu.webp" alt="营养餐食20" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/cs21.6ikmbys8f8.webp" alt="营养餐食21" class="modal-trigger">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">来自宝妈的暖心评价</h2>
+      <div class="section-content">
+        <div class="img-grid">
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/pj1.9o04c2b1at.webp" alt="宝妈评价1" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/pj2.1sfdepp00p.webp" alt="宝妈评价2" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/pj3.b98cykva8.webp" alt="宝妈评价3" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/pj4.51ehbdchnm.webp" alt="宝妈评价4" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/pj5.1sfdepp010.webp" alt="宝妈评价5" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/pj6.7zqrevkr52.webp" alt="宝妈评价6" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/pj7.41ydy79qi0.webp" alt="宝妈评价7" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/pj8.8z6us1niaz.webp" alt="宝妈评价8" class="modal-trigger">
+          </div>
+          <div class="img-container">
+            <img src="https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/pj9.4ub9fxqc8f.webp" alt="宝妈评价9" class="modal-trigger">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-btn" id="phoneBtn">📞拨打电话</div>
+      <a href="#" class="footer-btn" id="wechatBtn">🗨添加微信</a>
+    </div>
+  </div>
+
+  <div class="modal" id="imageModal">
+    <div class="modal-content">
+      <button class="close-btn">&times;</button>
+      <img src="" alt="" class="modal-image" id="modalImage">
+    </div>
+  </div>
+
+  <div class="copy-toast" id="copyToast">电话号码已复制到剪贴板</div>
+
+  <script>
+    const headerImage = document.getElementById('headerImage');
+    const loaderContainer = document.getElementById('loaderContainer');
+    
+    headerImage.addEventListener('load', function() {
+      loaderContainer.style.opacity = '0';
+      setTimeout(function() {
+        loaderContainer.style.display = 'none';
+        document.body.style.overflow = 'auto';
+      }, 500);
+    });
+
+    const phoneNumber = '18008203906';
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    const closeBtn = document.querySelector('.close-btn');
+    const imageTriggers = document.querySelectorAll('.modal-trigger');
+    const wechatBtn = document.getElementById('wechatBtn');
+    const phoneBtn = document.getElementById('phoneBtn');
+    const copyToast = document.getElementById('copyToast');
+
+    document.addEventListener('touchmove', function(e) {
+      if (e.touches.length > 1) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+    });
+
+    function isMobileDevice() {
+      return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    }
+
+    phoneBtn.addEventListener('click', function() {
+      if (isMobileDevice()) {
+        window.location.href = `tel:${phoneNumber}`;
+      } else {
+        navigator.clipboard.writeText(phoneNumber).then(() => {
+          copyToast.classList.add('show');
+          setTimeout(() => {
+            copyToast.classList.remove('show');
+          }, 2000);
+        }).catch(err => {
+          console.error('无法复制内容: ', err);
+          alert('复制失败，请手动复制电话号码：' + phoneNumber);
+        });
+      }
+    });
+
+    imageTriggers.forEach(image => {
+      image.parentElement.addEventListener('click', function() {
+        modal.style.display = 'flex';
+        modalImage.src = image.src;
+        modalImage.alt = image.alt;
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    wechatBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      modal.style.display = 'flex';
+      modalImage.src = 'https://shaoxuanyu819.github.io/picx-images-hosting/20250819_CV/wx.1hsjkeldy9.webp';
+      modalImage.alt = '微信二维码';
+      document.body.style.overflow = 'hidden';
+    });
+
+    function closeModal() {
+      modal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.style.display === 'flex') {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
